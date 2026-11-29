@@ -1,12 +1,28 @@
 {
   "name": "intercept-404",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "A 404 page for the fictional Radio Vayu 40.4",
+  "type": "module",
+  "description": "A 404 page for the fictional Radio Vayu 40.4, built with React.",
   "scripts": {
+    "dev": "vite",
     "start": "node scripts/serve.js",
+    "build": "vite build",
+    "preview": "vite preview",
     "test": "node --test scripts/routes.test.js",
     "check": "node scripts/check-live.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "build": "^0.1.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "run": "^2.1.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^8.4.0"
+  }
 }

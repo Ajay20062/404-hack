@@ -1,9 +1,10 @@
-/* Local preview that behaves like a static host: real files are 200, everything else is a 404. */
-const http = require('node:http');
-const fs = require('node:fs');
-const path = require('node:path');
+/* Local preview of the built site, behaving like a static host: real files are 200, everything else is a 404. */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.join(__dirname, '..', 'public');
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2',

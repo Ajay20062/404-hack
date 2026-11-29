@@ -1,4 +1,6 @@
-# Netlify serves public/404.html with status 404 for any missing path.
+# Netlify runs `npm run build`, publishes dist/ and serves dist/404.html
+# with status 404 for any missing path.
 # Do not add a catch-all redirect: it would turn misses into 200 responses.
 [build]
-  publish = "public"
+  command = "npm run build"
+  publish = "dist"

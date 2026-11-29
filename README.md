@@ -2,37 +2,40 @@
 
 A silent radio station is reading a number sequence. Tune the receiver to the worn mark at 40.4 MHz and the numbers turn into the address you just asked for. A red pen corrects it, points to the closest real page, and recovers a line from the last broadcast.
 
-Built for the haX.baby 404 Hackathon, world **Haunted: The Last Transmission**. Radio Vayu is fictional.
+Built with React + Vite for the haX.baby 404 Hackathon, world **Haunted: The Last Transmission**. Radio Vayu is fictional.
 
 ## Run it locally
 
-Needs Node 18 or newer. There is nothing to install and no build step.
+Needs Node 18 or newer. Install once, then:
 
 ```bash
-npm start        # http://localhost:4040/schedual
-npm test         # unit tests for the guessing and cipher logic
+npm install
+npm run dev       # dev server with hot reload (use a path like /schedual to see the 404)
+npm run build     # produces dist/
+npm start         # serves dist/ at http://localhost:4040/schedual
+npm test          # unit tests for the guessing and cipher logic
 ```
 
-Opening `404.html` directly from disk will not work, because asset paths start at the site root.
+Opening `dist/404.html` directly from disk will not work, because asset paths start at the site root.
 
 ## What is on the page
 
 - **Escape first.** Home and a suggested page appear above the receiver, before any interaction. The Home link works without JavaScript.
 - **Receiver.** Drag the dial, use arrow keys, press the step buttons, or choose "Read it for me".
-- **It knows the way back.** Typos and nested paths are matched to real pages (`public/assets/routes.js`).
+- **It knows the way back.** Typos and nested paths are matched to real pages (`src/lib/routes.js`).
 - **Sound with a mute.** Off until you switch it on. Static, carrier tone and beeps are synthesised with Web Audio. Where the browser has a speech voice, it reads the opening digits.
 - **Memory.** Up to six missed addresses are kept in `localStorage`, shown on later visits, and can be cleared. Nothing is sent anywhere.
 - **Reduced motion.** Animations stop and the address decodes at once.
 
 ## How the real 404 works
 
-Netlify, Vercel and Cloudflare Pages serve a root `404.html` with status **404** for any missing path on a static site. There are deliberately no rewrites or redirects.
+Vite builds four entry points (`index.html`, `schedule/index.html`, `about/index.html`, `404.html`) into `dist/`. Netlify, Vercel and Cloudflare Pages serve a root `404.html` with status **404** for any missing path on a static site. There are deliberately no rewrites or redirects.
 
 | Host | Setting |
 | --- | --- |
-| Netlify | `netlify.toml` publishes `public/` |
-| Vercel | `vercel.json` outputs `public/` |
-| Cloudflare Pages | Framework preset: none. Output directory: `public` |
+| Netlify | `netlify.toml` builds and publishes `dist/` |
+| Vercel | `vercel.json` builds and outputs `dist/` |
+| Cloudflare Pages | Build command: `npm run build`. Output directory: `dist` |
 
 The site must sit at the root of its domain. A GitHub Pages project site (`user.github.io/repo/`) would break the asset paths.
 
@@ -47,12 +50,17 @@ curl -I https://your-site.example/a/b/c
 ## Files
 
 ```
-public/404.html            the error page
-public/assets/receiver.js  tuning, decoding, escape links
-public/assets/routes.js    path guessing, red-pen corrections, cipher
-public/assets/audio.js     synthesised sound
-public/assets/style.css    all styles
-scripts/                   local server, tests, live checker
+index.html                  home page entry
+404.html                    the error page entry
+schedule/index.html         schedule entry
+about/index.html            about entry
+src/App.jsx                 the receiver: tuning, decoding, escape links, memory
+src/lib/routes.js           path guessing, red-pen corrections, cipher
+src/lib/audio.js            synthesised sound
+src/components/             React components (masthead, notice, receiver, slip, log)
+src/styles/style.css        all styles
+public/assets/              fonts and favicon, copied through to dist/
+scripts/                    local server, tests, live checker
 ```
 
 ## Project story

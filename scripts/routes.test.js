@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert');
-const { suggest, proofread, encode } = require('../public/assets/routes.js');
+import test from 'node:test';
+import assert from 'node:assert';
+import { suggest, proofread, encode } from '../src/lib/routes.js';
 
 test('guesses the page behind a typo or nested path', () => {
   assert.equal(suggest('/schedual').href, '/schedule/');
