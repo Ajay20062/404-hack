@@ -1,0 +1,34 @@
+/* Local preview that behaves like a static host: real files are 200, everything else is a 404. */
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..', 'public');
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2',
+};
+
+function find(url) {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(url.split(/[?#]/)[0]);
+  } catch {
+    return null;
+  }
+  let file = path.join(ROOT, pathname);
+  if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return null;
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  return fs.existsSync(file) && fs.statSync(file).isFile() ? file : null;
+}
+
+const server = http.createServer((request, response) => {
+  const found = find(request.url);
+  const file = found || path.join(ROOT, '404.html');
+  response.writeHead(found ? 200 : 404, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  if (request.method === 'HEAD') return response.end();
+  fs.createReadStream(file).pipe(response);
+});
+
+const port = process.env.PORT || 4040;
+server.listen(port, () => console.log(`Radio Vayu on http://localhost:${port}  (try /schedual)`));

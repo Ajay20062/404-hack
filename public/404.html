@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12090c">
+  <meta name="description" content="Error 404 on Radio Vayu. Tune the receiver to read the missing address and find your way home.">
+  <title>404: this address is off the air | Radio Vayu 40.4</title>
+  <!-- Paths start with "/" so styling survives nested URLs such as /a/b/c -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/lettering.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/routes.js" defer></script>
+  <script src="/assets/audio.js" defer></script>
+  <script src="/assets/receiver.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#escape">Skip to the way out</a>
+
+  <header class="masthead">
+    <a class="station" href="/">Radio Vayu 40.4</a>
+    <button id="sound" class="plain needs-js" type="button" aria-pressed="false">Sound: off</button>
+  </header>
+
+  <main class="receiver-page">
+    <section class="notice" aria-labelledby="headline">
+      <h1 id="headline">A silent station is reading an address. It’s yours.</h1>
+      <p>Error 404: this page doesn’t exist on Radio Vayu. The link may be mistyped or out of date.</p>
+
+      <nav id="escape" class="escape" aria-label="Ways out" tabindex="-1">
+        <a id="suggestion" class="button primary" href="/" hidden></a>
+        <a id="home" class="button primary" href="/">Go to the home page</a>
+        <button id="back" class="button" type="button" hidden>Go back</button>
+        <a id="schedule-link" class="button" href="/schedule/">See the schedule</a>
+      </nav>
+    </section>
+
+    <noscript>
+      <p class="noscript">The receiver needs JavaScript. The links above work without it.</p>
+    </noscript>
+
+    <section class="receiver needs-js" aria-labelledby="receiver-title">
+      <h2 id="receiver-title">Tune to the worn mark to read it</h2>
+
+      <div class="cabinet">
+        <svg class="eye" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
+          <circle r="48" class="eye-rim"/>
+          <circle r="40" class="eye-glow"/>
+          <path id="eye-shadow" class="eye-shadow" d=""/>
+          <circle r="13" class="eye-cap"/>
+        </svg>
+
+        <div class="readout">
+          <output id="frequency" for="dial">37.2</output> <span>MHz</span>
+          <p id="signal" role="status">Only static</p>
+        </div>
+
+        <div class="scale">
+          <div class="wear" aria-hidden="true"></div>
+          <div class="marks" aria-hidden="true">
+            <span style="--at:0">36</span><span style="--at:.2">38</span><span style="--at:.4">40</span><span style="--at:.6">42</span><span style="--at:.8">44</span><span style="--at:1">46</span>
+          </div>
+          <label class="sr-only" for="dial">Frequency. The signal is at the worn mark, 40.4 megahertz.</label>
+          <input id="dial" type="range" min="360" max="460" step="1" value="372" autocomplete="off">
+        </div>
+
+        <div class="controls">
+          <button id="down" class="knob" type="button" aria-label="Tune down 0.1 megahertz">−</button>
+          <button id="auto" class="button" type="button">Read it for me</button>
+          <button id="up" class="knob" type="button" aria-label="Tune up 0.1 megahertz">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="slip needs-js" aria-labelledby="slip-title">
+      <h2 id="slip-title">Intercept slip</h2>
+      <p id="slip-meta" class="slip-meta"></p>
+
+      <div id="groups" class="groups" aria-hidden="true"></div>
+      <p class="code-key">Code: 01 to 26 are a to z. 00 is /. 27 is a hyphen. 30 to 39 are 0 to 9.</p>
+
+      <div id="result" class="result" hidden>
+        <h3 id="asked-title">Your address</h3>
+        <p id="asked" class="asked"></p>
+        <p id="correction" class="correction"></p>
+        <h3>Last words recovered</h3>
+        <blockquote id="fragment"></blockquote>
+        <p id="operator" class="operator"></p>
+        <button id="reset" class="plain" type="button">Clear the slip and retune</button>
+      </div>
+
+      <p id="announce" class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <section id="log" class="log needs-js" aria-labelledby="log-title" hidden>
+      <h2 id="log-title">Addresses you’ve lost here</h2>
+      <ul id="log-list"></ul>
+      <p>Saved only in this browser.</p>
+      <button id="forget" class="plain" type="button">Forget these addresses</button>
+    </section>
+  </main>
+</body>
+</html>

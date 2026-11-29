@@ -1,0 +1,12 @@
+{
+  "name": "intercept-404",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 404 page for the fictional Radio Vayu 40.4",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test scripts/routes.test.js",
+    "check": "node scripts/check-live.js"
+  },
+  "engines": { "node": ">=18" }
+}

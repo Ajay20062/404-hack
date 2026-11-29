@@ -1,0 +1,243 @@
+@font-face { font-family: Lettering; src: url('/assets/lettering.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Typewriter; src: url('/assets/typewriter.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Ink; src: url('/assets/ink.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --cabinet: #12090c;      /* blackout cabinet */
+  --bone: #f1e6d6;         /* station lettering */
+  --ink: #ff5c61;          /* recording ink, on dark only */
+  --paper-ink: #9d1220;    /* the same ink, deep enough to read on paper */
+  --phosphor: #9dff7a;     /* tuning phosphor */
+  --dust: #c4b2a8;         /* secondary text on dark */
+  --bakelite: #241318;
+  --signal: 0;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--cabinet);
+  color: var(--bone);
+  font: 1.0625rem/1.55 Typewriter, 'Courier New', monospace;
+}
+
+h1, h2, .station, output { font-family: Lettering, 'Arial Narrow', sans-serif; font-weight: 700; }
+h1 { font-size: clamp(2.5rem, 11vw, 5.25rem); line-height: .95; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.75rem; line-height: 1.1; margin: 0 0 .75rem; }
+p { margin: 0 0 1rem; }
+a { color: inherit; text-underline-offset: .2em; }
+
+:focus-visible { outline: 3px solid var(--phosphor); outline-offset: 3px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -6rem; background: var(--bone); color: var(--cabinet); padding: .75rem 1rem; z-index: 2; }
+.skip:focus { top: .5rem; }
+
+.masthead, .receiver-page, .site { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+.masthead { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .5rem; border-bottom: 1px solid #5a3a42; }
+.station { font-size: 1.5rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+
+button { font: inherit; cursor: pointer; }
+.plain { background: none; border: 0; color: inherit; text-decoration: underline; text-underline-offset: .2em; min-height: 44px; padding: 0; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .5rem 1rem;
+  border: 2px solid var(--bone); border-radius: 3px; background: transparent; color: var(--bone);
+  font: inherit; line-height: 1.2; text-align: center; text-decoration: none;
+}
+.button:hover { background: var(--bakelite); }
+.button.primary { background: var(--bone); color: var(--cabinet); }
+.button.primary:hover { background: #fff8ec; }
+
+.receiver-page { display: grid; gap: 2.5rem; padding-block: 1.5rem 4rem; grid-template-columns: minmax(0, 1fr); }
+.notice p { max-width: 34rem; }
+.escape { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Receiver */
+.cabinet {
+  display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center;
+  background: var(--bakelite); border: 2px solid #5a3a42; border-radius: 28px 28px 6px 6px; padding: 1.25rem 1rem;
+}
+.eye { width: 6rem; height: 6rem; }
+.eye-rim { fill: #070304; stroke: #8a6a70; stroke-width: 2; }
+.eye-glow { fill: var(--phosphor); opacity: calc(.45 + .55 * var(--signal)); }
+.eye-shadow { fill: #0d2408; }
+.eye-cap { fill: #070304; }
+.readout { color: var(--bone); }
+output { font-size: 4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.readout p { margin: 0; color: var(--phosphor); }
+
+.scale { grid-column: 1 / -1; position: relative; height: 5.5rem; background: var(--cabinet); border: 1px solid #8a6a70; --thumb: 12px; }
+.scale::before { /* tick marks */
+  content: ''; position: absolute; left: calc(var(--thumb) / 2); right: calc(var(--thumb) / 2 - 1px); bottom: .5rem; height: 1rem;
+  background: repeating-linear-gradient(90deg, var(--dust) 0 1px, transparent 1px calc((100% - 1px) / 20));
+}
+.wear { /* the paint rubbed thin where every earlier listener stopped */
+  position: absolute; inset-block: 0; width: 3.5rem; transform: translateX(-50%);
+  left: calc(var(--thumb) / 2 + .44 * (100% - var(--thumb)));
+  background: radial-gradient(ellipse closest-side, rgb(241 230 214 / .38), rgb(241 230 214 / .14) 55%, transparent);
+}
+.marks span {
+  position: absolute; top: .6rem; transform: translateX(-50%); font-size: .875rem;
+  left: clamp(.75rem, calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb))), 100% - .75rem);
+}
+.marks span:nth-child(3) { opacity: .75; }
+input[type='range'] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; cursor: ew-resize; touch-action: pan-y; }
+input[type='range']::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 12px; height: 5.4rem; border: 0; border-radius: 0; background: linear-gradient(90deg, transparent 4px, var(--ink) 4px 8px, transparent 8px); }
+input[type='range']::-moz-range-thumb { width: 12px; height: 5.4rem; border: 0; border-radius: 0; background: linear-gradient(90deg, transparent 4px, var(--ink) 4px 8px, transparent 8px); }
+
+.controls { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; }
+.controls .button { padding-inline: .25rem; font-size: 1rem; }
+.knob { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--bone); background: var(--cabinet); color: var(--bone); font-size: 1.5rem; line-height: 1; }
+
+/* Intercept slip */
+.slip { background: var(--bone); color: var(--cabinet); padding: 1.25rem 1rem 1.5rem; box-shadow: 6px 6px 0 #4a1c24; scroll-margin-top: 1rem; }
+.slip :focus-visible { outline-color: var(--paper-ink); }
+.slip h2 { border-bottom: 3px double var(--paper-ink); padding-bottom: .4rem; }
+.slip-meta, .code-key { font-size: .875rem; }
+.groups { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: 1rem; }
+.cell { display: grid; justify-items: center; width: 2.25rem; border-bottom: 1px dotted #6d5a50; animation: read-aloud .5s ease-out both; animation-delay: calc(var(--order) * 90ms); }
+.letter { font: 700 1.5rem/1.5 Ink, cursive; color: var(--paper-ink); min-height: 2.25rem; }
+.cell:not(.heard) .letter { color: #6d5a50; }
+.heard .letter { animation: ink .25s ease-out; }
+@keyframes read-aloud { 40% { background: rgb(157 18 32 / .18); } }
+@keyframes ink { from { opacity: 0; transform: scale(1.6); } }
+
+.result { border-top: 3px double var(--paper-ink); padding-top: 1rem; }
+.result h3 { font-size: .875rem; font-weight: 400; margin: 0 0 .25rem; }
+.asked, .correction { font: 700 1.75rem/1.35 Ink, cursive; overflow-wrap: anywhere; }
+.asked del { color: var(--cabinet); text-decoration: line-through 3px var(--paper-ink); }
+.asked del + span, .asked del + ins { margin-left: .2em; }
+.asked ins { color: var(--paper-ink); text-decoration: none; background: rgb(157 18 32 / .14); padding-inline: .15em; }
+.correction { color: var(--paper-ink); font-size: 1.5rem; }
+.correction a { display: inline-block; min-height: 44px; }
+blockquote { margin: 0 0 1rem; font-size: 1.1875rem; }
+.operator { font-family: Ink, cursive; font-weight: 700; color: var(--paper-ink); }
+
+.log { color: var(--dust); overflow-wrap: anywhere; }
+.noscript { border-left: 4px solid var(--ink); padding-left: 1rem; }
+
+/* Other station pages */
+.site { padding-block: 2rem 4rem; max-width: 44rem; }
+.site ul { padding-left: 0; list-style: none; }
+.site li { border-bottom: 1px solid #5a3a42; padding-block: .75rem; }
+.site nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem; }
+
+@media (min-width: 60rem) {
+  .receiver-page { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 4rem; align-items: start; padding-top: 2.5rem; }
+  .notice, .receiver, .noscript, .log { grid-column: 1; }
+  .slip { grid-column: 2; grid-row: 1 / span 3; padding: 2rem; transform: rotate(.6deg); }
+  h1 { font-size: 4.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .slip { transform: none; }
+}
+
+@media (scripting: none) {
+  .needs-js { display: none !important; }
+}
+
+/* ---------- Hackathon motion pass ---------- */
+
+/* Page entrance: masthead, headline, buttons stagger in */
+@keyframes rise-in { from { opacity: 0; transform: translateY(1.25rem); } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-1rem); } }
+
+.masthead { animation: drop-in .6s ease-out both; }
+.notice h1 { animation: rise-in .7s .1s cubic-bezier(.2, .8, .2, 1) both; }
+.notice > p { animation: rise-in .7s .22s cubic-bezier(.2, .8, .2, 1) both; }
+.escape > * { animation: rise-in .55s cubic-bezier(.2, .8, .2, 1) both; }
+.escape > *:nth-child(1) { animation-delay: .34s; }
+.escape > *:nth-child(2) { animation-delay: .42s; }
+.escape > *:nth-child(3) { animation-delay: .5s; }
+.escape > *:nth-child(4) { animation-delay: .58s; }
+.receiver { animation: rise-in .8s .3s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* The slip arrives like a paper being thrown onto the desk */
+@keyframes slap-down {
+  0% { opacity: 0; transform: rotate(.6deg) translateY(-2.5rem) scale(1.04); }
+  60% { opacity: 1; transform: rotate(.2deg) translateY(.3rem) scale(.995); }
+  100% { transform: rotate(.6deg) translateY(0) scale(1); }
+}
+.slip { animation: slap-down .7s .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+
+/* Buttons: lift and ink-flash on hover, press down on click */
+.button, .knob, .plain { transition: background-color .18s ease, color .18s ease, transform .12s ease, box-shadow .18s ease; }
+.button { box-shadow: 3px 3px 0 rgb(0 0 0 / .45); }
+.button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgb(0 0 0 / .5); }
+.button:active, .knob:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 rgb(0 0 0 / .4); }
+.knob { box-shadow: 2px 2px 0 rgb(0 0 0 / .45); }
+.knob:hover { background: var(--bakelite); }
+
+/* Receiver: CRT scanline shimmer + faint phosphor breathing on the cabinet */
+@keyframes scan { from { background-position-y: 0; } to { background-position-y: 6px; } }
+@keyframes breathe { 0%, 100% { opacity: .5; } 50% { opacity: .8; } }
+.cabinet { position: relative; overflow: hidden; }
+.cabinet::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / .16) 0 1px, transparent 1px 6px);
+  animation: scan 1.4s linear infinite;
+  opacity: calc(.35 + .4 * var(--signal));
+}
+.eye-glow { animation: breathe 3.2s ease-in-out infinite; }
+
+/* Static blizzard on the scale while mistuned; fades out when the signal locks */
+@keyframes static-jump {
+  0% { background-position: 0 0; } 25% { background-position: -3px 1px; }
+  50% { background-position: 2px -2px; } 75% { background-position: -1px 2px; }
+  100% { background-position: 0 0; }
+}
+.scale::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgb(241 230 214 / .1) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 92 97 / .07) 0 2px, transparent 2px 5px);
+  background-size: 100% 7px, 5px 100%;
+  opacity: calc(1 - var(--signal));
+  animation: static-jump .28s steps(2) infinite;
+}
+
+/* Needle: red-hot at the station, cold ghost while drifting */
+input[type='range']::-webkit-slider-thumb {
+  transition: filter .2s ease;
+  filter: drop-shadow(0 0 calc(6px * var(--signal)) rgb(255 92 97 / .9));
+}
+input[type='range']::-moz-range-thumb {
+  filter: drop-shadow(0 0 calc(6px * var(--signal)) rgb(255 92 97 / .9));
+}
+
+/* The worn mark hums when the needle is far from it, beckoning you back */
+@keyframes beckon { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.wear { animation: beckon 2.4s ease-in-out infinite; opacity: calc(.55 + .45 * (1 - var(--signal))); }
+
+/* Lock: a one-time green flash washes over the scale, then the readout pulses */
+@keyframes lock-flash { from { box-shadow: inset 0 0 2rem rgb(157 255 122 / .55); } to { box-shadow: inset 0 0 0 transparent; } }
+.locked .scale { animation: lock-flash .8s ease-out both; }
+@keyframes lock-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.locked #signal { animation: lock-pulse 1.6s ease-in-out infinite; }
+
+/* Numbers in the slip cells count down into the decoded letter */
+@keyframes settle { 0% { opacity: 0; transform: translateY(-6px) scale(1.4); } 60% { transform: translateY(1px); } 100% { opacity: 1; transform: none; } }
+.heard .letter { animation: ink .25s ease-out, settle .35s ease-out; }
+
+/* Result block: reveal line by line */
+.result > * { animation: rise-in .5s ease-out both; }
+.result > *:nth-child(2) { animation-delay: .08s; }
+.result > *:nth-child(3) { animation-delay: .16s; }
+.result > *:nth-child(4) { animation-delay: .24s; }
+.result > *:nth-child(5) { animation-delay: .32s; }
+.result > *:nth-child(6) { animation-delay: .4s; }
+.result > *:nth-child(7) { animation-delay: .48s; }
+
+/* Complete slip gets a subtle paper-lift */
+.slip { transition: box-shadow .4s ease; }
+.slip.complete { box-shadow: 8px 8px 0 #4a1c24, 0 0 0 1px rgb(157 18 32 / .25); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cabinet::after, .scale::after { display: none; }
+}
