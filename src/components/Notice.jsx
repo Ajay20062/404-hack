@@ -1,9 +1,10 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 /** The escape routes, visible before any tuning. */
 export function Notice({ route }) {
   const suggestionHidden = !route || route.href === '/';
-  const scheduleHidden = route && route.href === '/schedule/';
+  const scheduleHidden = route && route.href === '/schedule';
   const showBack = typeof window !== 'undefined' && window.history.length > 1;
 
   return (
@@ -12,12 +13,12 @@ export function Notice({ route }) {
       <p>Error 404: this page doesn&rsquo;t exist on Radio Vayu. The link may be mistyped or out of date.</p>
 
       <nav id="escape" className="escape" aria-label="Ways out" tabIndex={-1}>
-        <a id="suggestion" className="button primary" href={route ? route.href : '/'} hidden={suggestionHidden}>
+        <Link id="suggestion" className="button primary" to={route ? route.href : '/'} hidden={suggestionHidden}>
           {route ? 'Did you mean ' + route.name + '?' : ''}
-        </a>
-        <a id="home" className={suggestionHidden ? 'button primary' : 'button'} href="/">Go to the home page</a>
+        </Link>
+        <Link id="home" className={suggestionHidden ? 'button primary' : 'button'} to="/">Go to the home page</Link>
         {showBack && <button id="back" className="button" type="button" onClick={() => window.history.back()}>Go back</button>}
-        <a id="schedule-link" className="button" href="/schedule/" hidden={scheduleHidden}>See the schedule</a>
+        <Link id="schedule-link" className="button" to="/schedule" hidden={scheduleHidden}>See the schedule</Link>
       </nav>
     </section>
   );

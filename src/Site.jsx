@@ -1,5 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Masthead } from './components/Masthead.jsx';
+import { Footer } from './components/Footer.jsx';
 
 /** The plain station pages: home, schedule, about. */
 export function Site({ title, children, nav }) {
@@ -12,10 +14,11 @@ export function Site({ title, children, nav }) {
         {children}
         <nav aria-label="Station pages">
           {nav.map(([href, label, primary]) => (
-            <a key={href} className={primary ? 'button primary' : 'button'} href={href}>{label}</a>
+            <Link key={href} className={primary ? 'button primary' : 'button'} to={href}>{label}</Link>
           ))}
         </nav>
       </main>
+      <Footer />
     </>
   );
 }

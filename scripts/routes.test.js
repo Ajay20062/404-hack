@@ -3,10 +3,10 @@ import assert from 'node:assert';
 import { suggest, proofread, encode } from '../src/lib/routes.js';
 
 test('guesses the page behind a typo or nested path', () => {
-  assert.equal(suggest('/schedual').href, '/schedule/');
-  assert.equal(suggest('/shedule.html').href, '/schedule/');
-  assert.equal(suggest('/schedule/monday/late').href, '/schedule/');
-  assert.equal(suggest('/abuot').href, '/about/');
+  assert.equal(suggest('/schedual').href, '/schedule');
+  assert.equal(suggest('/shedule.html').href, '/schedule');
+  assert.equal(suggest('/schedule/monday/late').href, '/schedule');
+  assert.equal(suggest('/abuot').href, '/about');
 });
 
 test('admits when nothing is close', () => {

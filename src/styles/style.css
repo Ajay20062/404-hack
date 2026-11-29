@@ -22,6 +22,9 @@ body {
   background: var(--cabinet);
   color: var(--bone);
   font: 1.0625rem/1.55 Typewriter, 'Courier New', monospace;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 
 h1, h2, .station, output { font-family: Lettering, 'Arial Narrow', sans-serif; font-weight: 700; }
@@ -51,7 +54,7 @@ button { font: inherit; cursor: pointer; }
 .button.primary { background: var(--bone); color: var(--cabinet); }
 .button.primary:hover { background: #fff8ec; }
 
-.receiver-page { display: grid; gap: 2.5rem; padding-block: 1.5rem 4rem; grid-template-columns: minmax(0, 1fr); }
+.receiver-page { display: grid; gap: 2.5rem; padding-block: 1.5rem 0; grid-template-columns: minmax(0, 1fr); flex-grow: 1; align-content: start; }
 .notice p { max-width: 34rem; }
 .escape { display: flex; flex-wrap: wrap; gap: .75rem; }
 
@@ -121,7 +124,20 @@ blockquote { margin: 0 0 1rem; font-size: 1.1875rem; }
 .noscript { border-left: 4px solid var(--ink); padding-left: 1rem; }
 
 /* Other station pages */
-.site { padding-block: 2rem 4rem; max-width: 44rem; }
+#root { flex-grow: 1; display: flex; flex-direction: column; }
+#root > main { flex-grow: 1; align-content: start; }
+.site { padding-block: 2rem 0; max-width: 44rem; }
+
+/* Footer, shared by every page */
+.footer {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+  border-top: 1px solid #5a3a42;
+  margin-top: 4rem;
+  padding-block: 1.5rem 2.5rem;
+}
+.footer nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+.footer p { color: var(--dust); margin-block: 1rem 0; }
 .site ul { padding-left: 0; list-style: none; }
 .site li { border-bottom: 1px solid #5a3a42; padding-block: .75rem; }
 .site nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem; }

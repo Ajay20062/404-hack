@@ -7,7 +7,7 @@ if (!/^https?:\/\//.test(base)) {
   process.exit(2);
 }
 const cases = [
-  ...['/', '/schedule/', '/about/', '/assets/lettering.woff2', '/assets/typewriter.woff2', '/assets/ink.woff2',
+  ...['/', '/schedule', '/schedule/', '/about', '/about/', '/assets/lettering.woff2', '/assets/typewriter.woff2', '/assets/ink.woff2',
     '/assets/favicon.svg', '/favicon.ico'].map((p) => [p, 200]),
   ...['/this-does-not-exist', '/a/b/c', '/schedual', '/deep/missing/route'].map((p) => [p, 404]),
 ];

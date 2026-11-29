@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 /** The intercept slip: cipher groups, then the decoded address. */
 export function Slip({
@@ -34,7 +35,7 @@ export function Slip({
           </p>
           <p className="correction">
             {result.stillOnAir ? 'Still on air: ' : 'Nothing here sounds like that. Start again at '}
-            <a href={result.href}>{result.href}</a>
+            <Link to={result.href}>{result.href}</Link>
           </p>
           <h3>Last words recovered</h3>
           <blockquote id="fragment">{result.fragment}</blockquote>

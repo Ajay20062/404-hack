@@ -1,18 +1,17 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { resolve } from 'node:path';
 
-// One Vite app, three entry points: the home page, the 404 page and the plain
-// station pages. Each gets its own HTML file so a static host can serve
-// dist/404.html with status 404, exactly as the original site did.
+// One single-page React app plus a standalone 404 shell. Vercel serves
+// dist/index.html for known routes (via the rewrite) and dist/404.html with a
+// real HTTP 404 status for everything else, so both stay indexable and correct.
 export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
       input: {
-        index: 'index.html',
-        'schedule/index': 'schedule/index.html',
-        'about/index': 'about/index.html',
-        404: '404.html',
+        index: resolve(import.meta.dirname, 'index.html'),
+        404: resolve(import.meta.dirname, '404.html'),
       },
     },
   },

@@ -2,8 +2,8 @@
 
 // Add a page here when you add one to the site.
 export const ROUTES = [
-  { href: '/schedule/', name: 'the schedule', words: ['schedule', 'shows', 'programmes', 'programs', 'timetable', 'listings', 'tonight'] },
-  { href: '/about/', name: 'About the station', words: ['about', 'station', 'team', 'contact', 'info'] },
+  { href: '/schedule', name: 'the schedule', words: ['schedule', 'shows', 'programmes', 'programs', 'timetable', 'listings', 'tonight'] },
+  { href: '/about', name: 'About the station', words: ['about', 'station', 'team', 'contact', 'info'] },
   { href: '/', name: 'the home page', words: ['home', 'index'] },
 ];
 

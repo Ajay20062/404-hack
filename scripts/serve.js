@@ -20,7 +20,13 @@ function find(url) {
   let file = path.join(ROOT, pathname);
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return null;
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  return fs.existsSync(file) && fs.statSync(file).isFile() ? file : null;
+  if (fs.existsSync(file) && fs.statSync(file).isFile()) return file;
+  // SPA behaviour: the app's own routes are served with index.html; anything
+  // that looks like a real file request falls through to the 404 shell.
+  const APP_ROUTES = ['/', '/schedule/', '/about/'];
+  if (fs.existsSync(path.join(ROOT, 'index.html')) && !path.extname(pathname) &&
+      APP_ROUTES.includes(pathname.replace(/(.)\/?$/, '$1/'))) return path.join(ROOT, 'index.html');
+  return null;
 }
 
 const server = http.createServer((request, response) => {

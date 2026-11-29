@@ -1,13 +1,11 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client';
 import { Site } from '../Site.jsx';
-import '../styles/style.css';
 
-createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
+export function SchedulePage() {
+  return (
     <Site
       title="The last night’s schedule"
-      nav={[['/', 'Go to the home page', true], ['/about/', 'About the station', false]]}
+      nav={[['/', 'Go to the home page', true], ['/about', 'About the station', false]]}
     >
       <ul>
         <li>21:00, Rooftop weather</li>
@@ -16,5 +14,5 @@ createRoot(document.getElementById('root')).render(
         <li>00:00, Close of transmission</li>
       </ul>
     </Site>
-  </React.StrictMode>,
-);
+  );
+}
