@@ -37,6 +37,8 @@ Vite builds four entry points (`index.html`, `schedule/index.html`, `about/index
 | Vercel | `vercel.json` builds and outputs `dist/` |
 | Cloudflare Pages | Build command: `npm run build`. Output directory: `dist` |
 
+All three hosts pick up the root `404.html` without any configuration. Do not add a catch-all rewrite or SPA fallback: it would turn every miss into a 200 and break the real 404 status.
+
 The site must sit at the root of its domain. A GitHub Pages project site (`user.github.io/repo/`) would break the asset paths.
 
 After deploying, check the live site:
@@ -71,7 +73,12 @@ Most 404 pages say a page is missing. This one treats the missing address as the
 
 Claude (Anthropic) was used during the sprint to read the event brief, propose concepts (including this one), design the page, write the code, copy and tests, and run local checks.
 
-Team contribution: **[add what you and your teammates chose, changed and tested]**
+## Team contribution
+
+- Ajay — concept, React app, receiver and cipher logic, unit tests, local server and live checker.
+- <!-- add each teammate here: what they chose, changed and tested -->
+
+If this was a solo submission, say so: "Ajay — all of it."
 
 No AI-generated images or audio files are used.
 

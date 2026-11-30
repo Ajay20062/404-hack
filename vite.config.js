@@ -2,9 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 
-// One single-page React app plus a standalone 404 shell. Vercel serves
-// dist/index.html for known routes (via the rewrite) and dist/404.html with a
-// real HTTP 404 status for everything else, so both stay indexable and correct.
+// Four entry points. The hosts (Netlify, Vercel, Cloudflare Pages) serve a
+// root 404.html with a real HTTP 404 status for missing paths and index.html
+// for the real ones, so no rewrite or redirect is needed anywhere.
 export default defineConfig({
   plugins: [react()],
   build: {
@@ -12,6 +12,8 @@ export default defineConfig({
       input: {
         index: resolve(import.meta.dirname, 'index.html'),
         404: resolve(import.meta.dirname, '404.html'),
+        schedule: resolve(import.meta.dirname, 'schedule/index.html'),
+        about: resolve(import.meta.dirname, 'about/index.html'),
       },
     },
   },

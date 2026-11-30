@@ -142,6 +142,16 @@ blockquote { margin: 0 0 1rem; font-size: 1.1875rem; }
 .site li { border-bottom: 1px solid #5a3a42; padding-block: .75rem; }
 .site nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem; }
 
+/* Reason line under a broken link */
+.li-note { display: block; color: var(--dust); font-size: .9375rem; margin-top: .25rem; }
+
+/* Schedule table */
+.timetable { width: 100%; border-collapse: collapse; text-align: left; margin-block: .5rem 1rem; }
+.timetable th, .timetable td { border-bottom: 1px solid #5a3a42; padding: .6rem .75rem .6rem 0; vertical-align: top; }
+.timetable thead th { font-family: Lettering, 'Arial Narrow', sans-serif; font-size: .9375rem; letter-spacing: .04em; color: var(--dust); }
+.timetable tbody th { font-variant-numeric: tabular-nums; font-weight: 400; white-space: nowrap; width: 4.5rem; color: var(--bone); }
+.timetable td:last-child { color: var(--dust); }
+
 @media (min-width: 60rem) {
   .receiver-page { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 4rem; align-items: start; padding-top: 2.5rem; }
   .notice, .receiver, .noscript, .log { grid-column: 1; }

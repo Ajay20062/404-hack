@@ -21,11 +21,8 @@ function find(url) {
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return null;
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (fs.existsSync(file) && fs.statSync(file).isFile()) return file;
-  // SPA behaviour: the app's own routes are served with index.html; anything
-  // that looks like a real file request falls through to the 404 shell.
-  const APP_ROUTES = ['/', '/schedule/', '/about/'];
-  if (fs.existsSync(path.join(ROOT, 'index.html')) && !path.extname(pathname) &&
-      APP_ROUTES.includes(pathname.replace(/(.)\/?$/, '$1/'))) return path.join(ROOT, 'index.html');
+  // The app's own routes each have their own built entry, so no rewrite is
+  // needed: real files are 200, everything else falls through to the 404 shell.
   return null;
 }
 
